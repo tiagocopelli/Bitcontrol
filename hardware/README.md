@@ -20,10 +20,10 @@ O autor confirmou 12 botões físicos para 16 posições programáveis por perfi
 | SW7 | GP01 | H4-4 | 6 |
 | SW3 | GP03 | H4-6 | 7 |
 | SW8 | GP00 | H4-3 | 8 |
-| SW10 | GP10 | H3-1 | a confirmar |
-| SW9 | GP11 | H3-2 | a confirmar |
-| SW12 | GP12 | H3-3 | a confirmar |
-| SW11 | GP13 | H3-4 | a confirmar |
+| SW10 | GP10 | H3-1 | 9 |
+| SW9 | GP11 | H3-2 | 10 |
+| SW12 | GP12 | H3-3 | 11 |
+| SW11 | GP13 | H3-4 | 12 |
 
 Os oito primeiros números seguem os nomes de rede e o remapeamento de [pcf8575.c](../firmware/pcf8575.c), supondo H4 ligado em ordem a P00–P07. H3 também expõe GP14–GP17 sem chaves correspondentes no layout.
 
