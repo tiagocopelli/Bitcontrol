@@ -30,7 +30,7 @@ A placa tem **12 botões físicos** ligados ao PCF8575. O firmware e o configura
 | Complemento | Python, API do Blender, pySerial e PyAutoGUI | [Código](complemento-blender/BitControl_V2/__init__.py) · [ZIP para instalação](complemento-blender/BitControl_V2.zip) |
 | Configurador | Python, Tkinter e pySerial | [Aplicativo de perfis](configurador/ProgramaMultiConfiguracaoTeclasFixas.py) |
 | Eletrônica | Projetos EasyEDA, esquemas, layouts e tabelas de conexão | [Placas](hardware/README.md) |
-| Mecânica | Gabinete do protótipo | [Modelo STL](mecanica/CaseFinal.stl) |
+| Mecânica | Case do protótipo | [Modelo STL](mecanica/CaseFinal.stl) |
 
 ## Primeira utilização
 
