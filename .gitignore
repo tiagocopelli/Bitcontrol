@@ -1,0 +1,14 @@
+build/
+output/
+.dist/
+.vscode/
+__pycache__/
+*.py[cod]
+.venv/
+*.uf2
+*.elf
+*.bin
+*.hex
+*.map
+.DS_Store
+Thumbs.db
