@@ -14,9 +14,9 @@ Para o perfil Objeto, os comandos esperados são `SET:0:6:0:41` e `SET:0:11:0:43
 - Em save_to_flash, os SET são enviados sem aguardar cada confirmação. Para testar persistência, comparar DUMP antes e depois de reiniciar a placa. A mensagem de sucesso isolada não valida os 48 valores.
 - No Blender, conectar e trocar pelo menu entre Objeto, Edição e Escultura em uma malha. Conferir os retornos OK MODE:0, OK MODE:1 e OK MODE:2 e verificar o display e um atalho diferente por perfil.
 
-## 3. Conferir o escopo do add-on
+## 3. Verificar o controle sem voz
 
-Em operators/op_connect.py, a desconexão tenta importar voice.voice_handler dentro de um bloco que ignora exceções. O módulo foi retirado desta versão. Essa referência não impede por si só a desconexão. O autor confirmou que desativou a voz para evitar encerramentos intermitentes do Blender durante a apresentação.
+Instale o ZIP atualizado, reinicie o Blender e conecte e desconecte o controle pelo painel BitControl. O complemento deve encerrar a conexão sem tentar carregar o módulo de voz. Com o firmware atualizado, o botão ligado ao GP6 não deve gerar comando de microfone nem alterar o visor. Verifique separadamente o joystick, o teclado e a troca de perfis.
 
 ## 4. Preservação
 

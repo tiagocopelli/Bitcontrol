@@ -9,7 +9,6 @@
 #define DEBOUNCE_MS 100
 #define NUM_LOCK_BUTTON_PIN 5  
 #define NUM_LOCK_LED_PIN 11
-#define MIC_BUTTON_PIN 6
 
 
 // ---------- Mapeamento dos 16 Botões ----------
@@ -43,9 +42,6 @@ static int current_profile = 0;
 static uint32_t serial_buf_idx = 0;
 static char last_keypad_char = '\0';
 static bool num_lock_active = false;
-bool mic_listening = false;
-bool last_mic_state = false;        
-absolute_time_t mic_end_time;
 
 // ---------- Estado Blender ----------
 static bool is_blender_connected = false;
@@ -722,15 +718,6 @@ void update_display_menu(void) {
     // Divisória |
     st7920_draw_string(63, 40, "|");
 
-    st7920_draw_string(0, 48, "---------------------");
-
-    // CORREÇÃO: Status do microfone mais claro
-    if (mic_listening) {
-        st7920_draw_string(0, 56, "MICROFONE: OUVINDO...");
-    } else {
-        st7920_draw_string(0, 56, "MICROFONE: DESLIGADO");
-    }   
-    
     st7920_show();
 }
 
@@ -762,10 +749,6 @@ int main() {
     gpio_init(NUM_LOCK_LED_PIN);
     gpio_set_dir(NUM_LOCK_LED_PIN, GPIO_OUT);
     gpio_put(NUM_LOCK_LED_PIN, false);
-
-    gpio_init(MIC_BUTTON_PIN);
-    gpio_set_dir(MIC_BUTTON_PIN, GPIO_IN);
-    gpio_pull_up(MIC_BUTTON_PIN);
 
     ssd1306_init();
     ssd1306_clear();
@@ -823,22 +806,6 @@ int main() {
             if (abs(y - 2048) < DEADZONE) y = 2048;
 
             printf("Joystick:%d:%d\n", x, y);
-        }
-
-        // Botão microfone
-        bool mic_button_state = !gpio_get(MIC_BUTTON_PIN);
-        if (mic_button_state && !last_mic_state) {
-            serial_write("MIC:TRIGGER\n");
-            mic_listening = true;
-            mic_end_time = make_timeout_time_ms(4000);
-            update_display_menu();
-        }
-        
-        last_mic_state = mic_button_state;
-
-        if (mic_listening && absolute_time_diff_us(get_absolute_time(), mic_end_time) <= 0) {
-            mic_listening = false;
-            update_display_menu();
         }
 
         // Timeout do Blender

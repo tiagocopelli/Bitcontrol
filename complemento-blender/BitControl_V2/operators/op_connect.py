@@ -55,13 +55,6 @@ class BITCONTROL_OT_Disconnect(Operator):
         serial_manager.disconnect()
         props.is_connected = False
         
-        # Stops voice thread if running
-        try:
-            from ..voice.voice_handler import stop_voice_recognition
-            stop_voice_recognition()
-        except:
-            pass
-        
         self.report({'INFO'}, "Disconnected")
         
         return {'FINISHED'}

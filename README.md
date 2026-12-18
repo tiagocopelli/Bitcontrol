@@ -4,7 +4,7 @@ O BitControl permite navegar na cena 3D, manipular objetos e executar atalhos se
 
 ![BitControl visto de cima, com teclado matricial, botões coloridos, display e joystick](imagens/prototipo.png)
 
-**Tiago Lauriano Copelli** apresentou este protótipo na *Embedded Systems Competition* (ESC), durante o SBESC 2025. Este repositório preserva o código usado na demonstração.
+**Tiago Lauriano Copelli** apresentou este protótipo na *Embedded Systems Competition* (ESC), durante o SBESC 2025. Esta versão parte do código da demonstração e remove os trechos restantes do controle de voz.
 
 [Galeria da apresentação](imagens/README.md) · [Instalação](documentacao/instalacao.md) · [Placas e pinagem](hardware/README.md) · [Gabinete 3D](mecanica/README.md)
 
@@ -43,7 +43,7 @@ A placa tem **12 botões físicos** ligados ao PCF8575. O firmware e o configura
 
 ## Versão apresentada
 
-O reconhecimento de voz foi desativado para a apresentação após encerramentos intermitentes do Blender. A interface de áudio ainda aparece nas fotografias da montagem. O código preserva os identificadores e textos de interface originais.
+O reconhecimento de voz foi desativado para a apresentação. Nesta revisão, o firmware deixou de enviar o comando serial de microfone ao pressionar o botão ligado ao GP6 e o complemento não carrega módulos de voz. A interface de áudio ainda aparece nas fotografias da montagem. O código preserva os identificadores e textos de interface originais.
 
 ## Autoria e licenças
 

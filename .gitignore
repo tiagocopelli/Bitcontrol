@@ -12,3 +12,15 @@ __pycache__/
 *.map
 .DS_Store
 Thumbs.db
+
+# Credenciais locais
+.env
+.env.*
+*.pem
+*.p12
+*.key
+*credentials*.json
+*service-account*.json
+*service_account*.json
+*google-key*.json
+secrets/

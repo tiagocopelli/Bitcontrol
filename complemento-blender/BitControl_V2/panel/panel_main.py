@@ -67,9 +67,6 @@ class BITCONTROL_PT_MainPanel(bpy.types.Panel):
         else:
             row.label(text="No object selected")
 
-        # Voice system
-        layout.separator()
-
 
 class BITCONTROL_OT_UndoAction(bpy.types.Operator):
     bl_idname = "bitcontrol.undo_action"
